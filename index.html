@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro Médico Géminis - Sistema Integral</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: #fff0f5;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Encabezado Principal */
+        header {
+            background-color: #ff6699;
+            color: #ffe6f0;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 2.2rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        /* Contenedor del Logotipo */
+        .logo-container {
+            text-align: center;
+            background-color: #ffffff;
+            padding: 15px;
+            border-bottom: 2px solid #ffccd5;
+        }
+
+        .logo-container img {
+            max-height: 140px;
+            width: auto;
+        }
+
+        /* Distribución de Contenido */
+        .main-content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Menú Lateral de Navegación */
+        nav {
+            width: 20%;
+            background-color: #ffb3cc;
+            padding: 20px 10px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+            overflow-y: auto;
+        }
+
+        nav ul {
+            list-style-type: none;
+        }
+
+        nav ul li {
+            margin-bottom: 12px;
+        }
+
+        /* Botones del Menú Interactivo */
+        nav ul li button {
+            width: 100%;
+            background-color: #ffffff;
+            color: #cc0066;
+            border: 1px solid #ff99bb;
+            padding: 12px 15px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li button:hover {
+            background-color: #ffe6f0;
+            color: #99004c;
+            transform: translateX(5px);
+        }
+
+        nav ul li button.active {
+            background-color: #ff6699;
+            color: #ffffff;
+            border-color: #ff3377;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+
+        /* Contenedor de Secciones */
+        article {
+            width: 80%;
+            background-color: #fff0f5;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        /* Vistas de Pestañas */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos de Bienvenida */
+        .welcome-section h1 {
+            font-size: 2.3rem;
+            margin-bottom: 20px;
+            color: #4a001a;
+        }
+
+        .welcome-section p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #4a4a4a;
+            margin-bottom: 20px;
+        }
+
+        /* Estilos de Contenedores de Tablas */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1px solid #ffccd5;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #ffeedd;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Encabezados de Tablas */
+        th {
+            background-color: #ff6699;
+            color: #ffe6f0;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fffafb;
+        }
+
+        tr:hover {
+            background-color: #ffe6f0;
+        }
+
+        /* Estados de Pago */
+        .status-paid {
+            color: #2e7d32;
+            font-weight: bold;
+            background-color: #e8f5e9;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .status-pending {
+            color: #c62828;
+            font-weight: bold;
+            background-color: #ffebee;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* Títulos de sección */
+        .section-title {
+            color: #4a001a;
+            margin-bottom: 10px;
+            font-size: 1.6rem;
+            border-left: 5px solid #ff6699;
+            padding-left: 10px;
+        }
+
+        /* Pie de Página */
+        footer {
+            background-color: #ff6699;
+            color: #ffe6f0;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Responsivo */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            nav, article {
+                width: 100%;
+                overflow: visible;
+            }
+            nav {
+                box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            }
+            nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+            }
+            nav ul li {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Centro Médico Géminis
+    </header>
+
+    <div class="logo-container">
+       <img src="geminis.png" alt="Logotipo Centro Médico Géminis">
+
+    <div class="main-content">
+        <nav>
+            <ul>
+                <li><button class="nav-btn active" onclick="openTab(event, 'inicio')">Inicio</button></li>
+                <li><button class="nav-btn" onclick="openTab(event, 'pacientes')">Pacientes</button></li>
+                <li><button class="nav-btn" onclick="openTab(event, 'medicos')">Médicos</button></li>
+                <li><button class="nav-btn" onclick="openTab(event, 'medicamentos')">Medicamentos</button></li>
+                <li><button class="nav-btn" onclick="openTab(event, 'citas')">Citas Médicas</button></li>
+                <li><button class="nav-btn" onclick="openTab(event, 'facturas')">Facturas</button></li>
+            </ul>
+        </nav>
+
+        <article>
+            
+            <div id="inicio" class="tab-content welcome-section active">
+                <h1>Bienvenido a nuestro Centro Médico</h1>
+                <p>En el Centro Médico Géminis nos dedicamos a ofrecer atención de salud integral y de alta calidad para toda la familia. Contamos con un equipo de profesionales médicos altamente calificados y tecnología de vanguardia para garantizar su bienestar y tranquilidad.</p>
+                <p>A través de nuestra plataforma, usted podrá gestionar sus citas médicas, consultar la disponibilidad de medicamentos esenciales y acceder al historial de atención tanto de médicos como de pacientes de manera rápida y segura.</p>
+            </div>
+
+            <div id="pacientes" class="tab-content">
+                <h2 class="section-title">Registro de Pacientes</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Paciente</th><th>Nombre</th><th>Fecha Nac.</th><th>Teléfono</th><th>Seguro</th><th>RFC</th><th>Género</th><th>CURP</th><th>Peso (kg)</th><th>Grup. Sanguíneo</th><th>Alergias</th><th>Diagnóstico</th><th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>P01</td><td>Carlos Ruiz</td><td>1985-04-12</td><td>5551010101</td><td>IMSS-01</td><td>RUIC850412HDF</td><td>Masculino</td><td>RUIC850412HDFRRN01</td><td>82.5</td><td>O+</td><td>Ninguna</td><td>Estable</td><td>Paciente sano</td></tr>
+                            <tr><td>P02</td><td>Maria Lopez</td><td>1992-11-23</td><td>5552020202</td><td>ISSSTE-02</td><td>LOPM921123MDF</td><td>Femenino</td><td>LOPM921123MDFRRN02</td><td>64.2</td><td>A+</td><td>Penicilina</td><td>Gripe</td><td>Reposo 3 dias</td></tr>
+                            <tr><td>P03</td><td>Juan Hernandez</td><td>1978-01-05</td><td>5553030303</td><td>IMSS-03</td><td>HERJ780105HDF</td><td>Masculino</td><td>HERJ780105HDFRRN03</td><td>95.8</td><td>B+</td><td>Polen</td><td>Diabetes Tipo 2</td><td>Control de glucosa</td></tr>
+                            <tr><td>P04</td><td>Ana Garcia</td><td>2000-06-30</td><td>5554040404</td><td>SEGURO-04</td><td>GARA000630MDF</td><td>Femenino</td><td>GARA000630MDFRRN04</td><td>58.7</td><td>O-</td><td>Nueces</td><td>Anemia</td><td>Suplementos de hierro</td></tr>
+                            <tr><td>P05</td><td>Luis Martinez</td><td>1988-09-15</td><td>5555050505</td><td>IMSS-05</td><td>MARL880915HDF</td><td>Masculino</td><td>MARL880915HDFRRN05</td><td>88.2</td><td>AB+</td><td>Ninguna</td><td>Hipertension</td><td>Dieta baja en sal</td></tr>
+                            <tr><td>P06</td><td>Laura Torres</td><td>1995-12-12</td><td>5556060606</td><td>ISSSTE-06</td><td>TORL951212MDF</td><td>Femenino</td><td>TORL951212MDFRRN06</td><td>55.3</td><td>A-</td><td>Aspirina</td><td>Migraña</td><td>Evitar luces fuertes</td></tr>
+                            <tr><td>P07</td><td>Pedro Sanchez</td><td>1965-03-20</td><td>5557070707</td><td>IMSS-07</td><td>SANP650320HDF</td><td>Masculino</td><td>SANP650320HDFRRN07</td><td>79.1</td><td>O+</td><td>Mariscos</td><td>Gastritis</td><td>Evitar picantes</td></tr>
+                            <tr><td>P08</td><td>Elena Castro</td><td>1998-07-08</td><td>5558080808</td><td>SEGURO-08</td><td>CASE980708MDF</td><td>Femenino</td><td>CASE980708MDFRRN08</td><td>60.5</td><td>B-</td><td>Lactosa</td><td>Alergia alimentaria</td><td>Dieta estricta</td></tr>
+                            <tr><td>P09</td><td>Roberto Diaz</td><td>1972-05-25</td><td>5559090909</td><td>IMSS-09</td><td>DIAR720525HDF</td><td>Masculino</td><td>DIAR720525HDFRRN09</td><td>102.4</td><td>O+</td><td>Ninguna</td><td>Obesidad Grado 1</td><td>Plan nutricional</td></tr>
+                            <tr><td>P10</td><td>Sofia Vargas</td><td>2003-02-14</td><td>5551010111</td><td>ISSSTE-10</td><td>VARS030214MDF</td><td>Femenino</td><td>VARS030214MDFRRN10</td><td>52.8</td><td>AB-</td><td>Polvo</td><td>Asma</td><td>Uso de inhalador</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="medicos" class="tab-content">
+                <h2 class="section-title">Plantilla de Médicos</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Médico</th><th>Nombre</th><th>Especialidad</th><th>Cédula</th><th>Licencia</th><th>Correo</th><th>Consultorio</th><th>Turno</th><th>RFC</th><th>CURP</th><th>Contacto</th><th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>M01</td><td>Dr. Alberto Sosa</td><td>Cardiologia</td><td>78654</td><td>L101</td><td>sosa@med.com</td><td>101</td><td>Matutino</td><td>SOSA88101XYZ</td><td>SOSA88101MDFRRS01</td><td>5551111</td><td>Activo</td></tr>
+                            <tr><td>M02</td><td>Dra. Beatriz Luna</td><td>Pediatria</td><td>88231</td><td>L102</td><td>luna@med.com</td><td>102</td><td>Vespertino</td><td>LUNB820202XYZ</td><td>LUNB820202MDFRRS02</td><td>5552222</td><td>Activo</td></tr>
+                            <tr><td>M03</td><td>Dr. Cesar Gomez</td><td>Ginecologia</td><td>99123</td><td>L103</td><td>gomez@med.com</td><td>103</td><td>Matutino</td><td>GOMC750303XYZ</td><td>GOMC750303MDFRRS03</td><td>5553333</td><td>Activo</td></tr>
+                            <tr><td>M04</td><td>Dra. Diana Rey</td><td>Dermatologia</td><td>44567</td><td>L104</td><td>rey@med.com</td><td>104</td><td>Vespertino</td><td>REYD900404XYZ</td><td>REYD900404MDFRRS04</td><td>5554444</td><td>Activo</td></tr>
+                            <tr><td>M05</td><td>Dr. Eduardo Paz</td><td>Neurologia</td><td>33212</td><td>L105</td><td>paz@med.com</td><td>105</td><td>Matutino</td><td>PAZE680505XYZ</td><td>PAZE680505MDFRRS05</td><td>5555555</td><td>Activo</td></tr>
+                            <tr><td>M06</td><td>Dra. Fernanda Gil</td><td>Psiquiatria</td><td>22988</td><td>L106</td><td>gil@med.com</td><td>106</td><td>Vespertino</td><td>GILF840606XYZ</td><td>GILF840606MDFRRS06</td><td>5556666</td><td>Activo</td></tr>
+                            <tr><td>M07</td><td>Dr. Gerardo Noa</td><td>Oftalmologia</td><td>11654</td><td>L107</td><td>noa@med.com</td><td>107</td><td>Matutino</td><td>NOAG770707XYZ</td><td>NOAG770707MDFRRS07</td><td>5557777</td><td>Activo</td></tr>
+                            <tr><td>M08</td><td>Dra. Hilda Soto</td><td>Nutricion</td><td>55432</td><td>L108</td><td>soto@med.com</td><td>108</td><td>Vespertino</td><td>SOTH920808XYZ</td><td>SOTH920808MDFRRS08</td><td>5558888</td><td>Activo</td></tr>
+                            <tr><td>M09</td><td>Dr. Ivan Meza</td><td>Urologia</td><td>66789</td><td>L109</td><td>meza@med.com</td><td>109</td><td>Matutino</td><td>MEZI810909XYZ</td><td>MEZI810909MDFRRS09</td><td>5559999</td><td>Activo</td></tr>
+                            <tr><td>M10</td><td>Dra. Julia Rico</td><td>Medicina Interna</td><td>18293</td><td>L110</td><td>rico@med.com</td><td>110</td><td>Vespertino</td><td>RICJ871010XYZ</td><td>RICJ871010MDFRRS10</td><td>5550000</td><td>Activo</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="medicamentos" class="tab-content">
+                <h2 class="section-title">Inventario de Medicamentos</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Medicamento</th><th>Medicamento</th><th>Descripción</th><th>Cantidad</th><th>Presentación</th><th>Lote</th><th>Laboratorio</th><th>Fecha Caducidad</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>D01</td><td>Paracetamol</td><td>Analgesico</td><td>500</td><td>Tabletas 500mg</td><td>L-2024-A</td><td>Bayer</td><td>2026-10-10</td></tr>
+                            <tr><td>D02</td><td>Amoxicilina</td><td>Antibiotico</td><td>200</td><td>Capsulas 500mg</td><td>L-2024-B</td><td>Pfizer</td><td>2025-05-15</td></tr>
+                            <tr><td>D03</td><td>Loratadina</td><td>Antihistaminico</td><td>300</td><td>Jarabe 100ml</td><td>L-2024-C</td><td>Sandoz</td><td>2026-01-20</td></tr>
+                            <tr><td>D04</td><td>Metformina</td><td>Antidiabetico</td><td>150</td><td>Tabletas 850mg</td><td>L-2024-D</td><td>Merck</td><td>2027-08-30</td></tr>
+                            <tr><td>D05</td><td>Omeprazol</td><td>Antiacido</td><td>400</td><td>Capsulas 20mg</td><td>L-2024-E</td><td>Liomont</td><td>2026-11-11</td></tr>
+                            <tr><td>D06</td><td>Salbutamol</td><td>Broncodilatador</td><td>100</td><td>Inhalador</td><td>L-2024-F</td><td>GSK</td><td>2025-12-01</td></tr>
+                            <tr><td>D07</td><td>Diclofenaco</td><td>Antiinflamatorio</td><td>250</td><td>Gel 50g</td><td>L-2024-G</td><td>Voltaren</td><td>2026-03-14</td></tr>
+                            <tr><td>D08</td><td>Insulina</td><td>Hormona</td><td>50</td><td>Inyectable</td><td>L-2024-H</td><td>Novo Nordisk</td><td>2025-07-22</td></tr>
+                            <tr><td>D09</td><td>Ketorolaco</td><td>Analgesico fuerte</td><td>120</td><td>Tabletas 10mg</td><td>L-2024-I</td><td>Roche</td><td>2026-09-05</td></tr>
+                            <tr><td>D10</td><td>Complejo B</td><td>Vitaminas</td><td>180</td><td>Tabletas</td><td>L-2024-J</td><td>Sanofi</td><td>2027-02-18</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="citas" class="tab-content">
+                <h2 class="section-title">Control de Citas Médicas</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID Cita</th><th>Paciente</th><th>CURP</th><th>Médico</th><th>Fecha</th><th>Hora</th><th>Motivo</th><th>Diagnóstico</th><th>Tratamiento</th><th>Costo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>C01</td><td>Carlos Ruiz</td><td>RUIC850412HDFRRN01</td><td>Dr. Alberto Sosa</td><td>2024-03-05</td><td>09:00</td><td>Dolor pecho</td><td>Arritmia leve</td><td>Reposo y dieta</td><td>$600.50</td></tr>
+                            <tr><td>C02</td><td>Maria Lopez</td><td>LOPM921123MDFRRN02</td><td>Dra. Beatriz Luna</td><td>2024-03-05</td><td>10:30</td><td>Fiebre</td><td>Infeccion viral</td><td>Paracetamol</td><td>$450.00</td></tr>
+                            <tr><td>C03</td><td>Juan Hernandez</td><td>HERJ780105HDFRRN03</td><td>Dr. Ivan Meza</td><td>2024-03-06</td><td>11:00</td><td>Revision</td><td>Diabetes controlada</td><td>Metformina</td><td>$500.00</td></tr>
+                            <tr><td>C04</td><td>Ana Garcia</td><td>GARA000630MDFRRN04</td><td>Dra. Diana Rey</td><td>2024-03-06</td><td>12:00</td><td>Manchas piel</td><td>Dermatitis</td><td>Diclofenaco gel</td><td>$700.00</td></tr>
+                            <tr><td>C05</td><td>Luis Martinez</td><td>MARL880915HDFRRN05</td><td>Dra. Julia Rico</td><td>2024-03-07</td><td>08:00</td><td>Presion alta</td><td>Hipertension</td><td>Dieta</td><td>$550.00</td></tr>
+                            <tr><td>C06</td><td>Laura Torres</td><td>TORL951212MDFRRN06</td><td>Dr. Eduardo Paz</td><td>2024-03-07</td><td>16:00</td><td>Dolor cabeza</td><td>Migraña</td><td>Ketorolaco</td><td>$850.00</td></tr>
+                            <tr><td>C07</td><td>Pedro Sanchez</td><td>SANP650320HDFRRN07</td><td>Dra. Julia Rico</td><td>2024-03-08</td><td>09:30</td><td>Acidez</td><td>Gastritis</td><td>Omeprazol</td><td>$500.00</td></tr>
+                            <tr><td>C08</td><td>Elena Castro</td><td>CASE980708MDFRRN08</td><td>Dra. Hilda Soto</td><td>2024-03-08</td><td>11:30</td><td>Dieta</td><td>Sobrepeso</td><td>Plan alimenticio</td><td>$400.00</td></tr>
+                            <tr><td>C09</td><td>Roberto Diaz</td><td>DIAR720525HDFRRN09</td><td>Dr. Ivan Meza</td><td>2024-03-09</td><td>10:00</td><td>Revision prostata</td><td>Sano</td><td>Ninguno</td><td>$600.00</td></tr>
+                            <tr><td>C10</td><td>Sofia Vargas</td><td>VARS030214MDFRRN10</td><td>Dra. Beatriz Luna</td><td>2024-03-09</td><td>13:00</td><td>Tos</td><td>Asma</td><td>Salbutamol</td><td>$450.00</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="facturas" class="tab-content">
+                <h2 class="section-title">Facturación - Historial General</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Folio Factura</th><th>ID Cita</th><th>Paciente</th><th>RFC Receptor</th><th>Fecha Emisión</th><th>Concepto / Servicio</th><th>Subtotal</th><th>IVA (16%)</th><th>Total</th><th>Estado de Pago</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>F-00124</td><td>C01</td><td>Carlos Ruiz</td><td>RUIC850412HDF</td><td>2024-03-05</td><td>Consulta General y Diagnóstico</td><td>$517.67</td><td>$82.83</td><td>$600.50</td><td><span class="status-paid">Pagada</span></td></tr>
+                            <tr><td>F-00125</td><td>C02</td><td>Maria Lopez</td><td>LOPM921123MDF</td><td>2024-03-05</td><td>Consulta Pediátrica Urgente</td><td>$387.93</td><td>$62.07</td><td>$450.00</td><td><span class="status-paid">Pagada</span></td></tr>
+                            <tr><td>F-00126</td><td>C03</td><td>Juan Hernandez</td><td>HERJ780105HDF</td><td>2024-03-06</td><td>Control de Diabetes Especializado</td><td>$431.03</td><td>$68.97</td><td>$500.00</td><td><span class="status-paid">Pagada</span></td></tr>
+                            <tr><td>F-00127</td><td>C04</td><td>Ana Garcia</td><td>GARA000630MDF</td><td>2024-03-06</td><td>Consulta Dermatológica y Tratamiento</td><td>$603.45</td><td>$96.55</td><td>$700.00</td><td><span class="status-pending">Pendiente</span></td></tr>
+                            <tr><td>F-00128</td><td>C05</td><td>Luis Martinez</td><td>MARL880915HDF</td><td>2024-03-07</td><td>Chequeo de Presión e Hipertensión</td><td>$474.14</td><td>$75.86</td><td>$550.00</td><td><span class="status-paid">Pagada</span></td></tr>
+                            <tr><td>F-00129</td><td>C06</td><td>Laura Torres</td><td>TORL951212MDF</td><td>2024-03-07</td><td>Consulta Neurológica Migraña</td><td>$732.76</td><td>$117.24</td><td>$850.00</td><td><span class="status-paid">Pagada</span></td></tr>
+                            <tr><td>F-00130</td><td>C07</td><td>Pedro Sanchez</td><td>SANP650320HDF</td><td>2024-03-08</td><td>Consulta Nutricional y Gastritis</td><td>$431.03</td><td>$68.97</td><td>$500.00</td><td><span class="status-pending">Pendiente</span></td></tr>
+                            <tr><td>F-00131</td><td>C08</td><td>Elena Castro</td><td>CASE980708MDF</td><td>2024-03-08</td><td>Diseño de Plan Alimenticio</td><td>$344.83</td><td>$55.17</td><td>$400.00</td><td><span class="status-paid">Pagada</span></td></tr>
+                            <tr><td>F-00132</td><td>C09</td><td>Roberto Diaz</td><td>DIAR720525HDF</td><td>2024-03-09</td><td>Revisión de Próstata Preventiva</td><td>$517.24</td><td>$82.76</td><td>$600.00</td><td><span class="status-paid">Pagada</span></td></tr>
+                            <tr><td>F-00133</td><td>C10</td><td>Sofia Vargas</td><td>VARS030214MDF</td><td>2024-03-09</td><td>Consulta Neumológica Asma</td><td>$387.93</td><td>$62.07</td><td>$450.00</td><td><span class="status-paid">Pagada</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </article>
+    </div>
+
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+
+            tablinks = document.getElementsByClassName("nav-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+    <footer>
+        
+        <strong>Alumno:</strong> López Martínez Genesis &nbsp;|&nbsp; <strong>Grupo:</strong> 4-I &nbsp;|&nbsp; <strong>Especialidad:</strong> Programación Num de control:0586<br>
+        <strong>Institución:</strong> Centro de Bachillerato Tecnológico Industrial y de Servicios N° 128 (CBTis 128)
+    </footer>
+</body>
+</html>
